@@ -22,5 +22,18 @@ class Curso(models.Model):
         ('A', 'Avançado'),
     )
     nivel = models.CharField(max_length=1, blank=False, choices=NIVEL, default='B')
+
     def __str__(self):
         return self.codigo
+
+
+class Matricula(models.Model):
+    estudante = models.ForeignKey(Estudante, on_delete=models.CASCADE)
+    curso = models.ForeignKey(Curso, on_delete=models.CASCADE)
+
+    PERIODO = (
+        ('M', 'Matutino'),
+        ('V', 'Vespertino'),
+        ('N', 'Noturno'),
+    )
+    periodo = models.CharField(max_length=1, blank=False, choices=PERIODO, default='B')
